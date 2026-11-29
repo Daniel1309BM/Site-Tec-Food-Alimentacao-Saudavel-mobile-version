@@ -1,0 +1,184 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --green: #35e487;
+  --white: #f6fbf8;
+  --muted: #9aaba4;
+  --line: rgba(223,255,239,.16);
+  font-family: Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg,#0d3022 0%,#082017 48%,#061a14 100%);
+  color: var(--white);
+}
+
+.detail-page {
+  padding: 22px 20px 34px;
+}
+
+.detail-page h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.detail-intro {
+  margin: 8px 0 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.detail-card {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(140deg,rgba(227,255,241,.1),rgba(210,255,233,.045));
+}
+
+.detail-form {
+  display: grid;
+  gap: 16px;
+}
+
+.detail-form label:not(.detail-toggle),.detail-label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.detail-form input:not([type="checkbox"]),.detail-form select {
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: none;
+  background: rgba(0,0,0,.2);
+  color: var(--white);
+  font: inherit;
+}
+
+.detail-form input:focus,.detail-form select:focus {
+  border-color: var(--green);
+}
+
+.detail-form input[type="checkbox"] {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255,255,255,.12);
+  cursor: pointer;
+  transition: background .15s;
+}
+
+.detail-form input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #dce8e1;
+  transition: transform .15s;
+}
+
+.detail-form input[type="checkbox"]:checked {
+  border-color: var(--green);
+  background: var(--green);
+}
+
+.detail-form input[type="checkbox"]:checked::before {
+  transform: translateX(18px);
+  background: #052014;
+}
+
+.detail-form input[type="checkbox"]:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.detail-action {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--green);
+  color: #032115;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .18s ease,filter .18s ease,background-color .18s ease;
+}
+
+.detail-action:hover {
+  filter: brightness(1.08);
+}
+
+.detail-action:active {
+  transform: scale(.98);
+}
+
+.detail-action.secondary {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.06);
+  color: var(--white);
+}
+
+.detail-action.danger {
+  border: 1px solid rgba(255,98,107,.3);
+  background: rgba(255,98,107,.1);
+  color: #ff858b;
+}
+
+.detail-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.detail-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--white);
+  font-size: 14px;
+}
+
+.detail-toggle:last-of-type {
+  border-bottom: 0;
+}
+
+.detail-inline {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px;
+}
+
+.detail-status {
+  min-height: 20px;
+  color: var(--green);
+  font-size: 13px;
+}
+
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  scroll-behavior: auto !important;
+  animation: none !important;
+  transition: none !important;
+}

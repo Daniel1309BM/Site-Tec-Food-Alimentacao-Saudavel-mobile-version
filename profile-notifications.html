@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notificações - TecFood</title>
+  <link rel="stylesheet" href="profile-page.css">
+  <script src="profile-pages.js" defer></script>
+</head>
+<body>
+  <main class="detail-page" data-page="notifications">
+    <h1>Notificações</h1>
+    <p class="detail-intro">Ative lembretes enquanto o TecFood estiver aberto neste navegador.</p>
+    <form class="detail-form detail-card" id="notifications-form">
+      <label class="detail-toggle" for="water-reminder"><span>Lembrete para beber água</span><input id="water-reminder" type="checkbox"></label>
+      <label class="detail-toggle" for="meal-reminder"><span>Lembrete para registrar refeições</span><input id="meal-reminder" type="checkbox"></label>
+      <label>Intervalo dos lembretes
+        <select id="reminder-interval">
+          <option value="30">A cada 30 minutos</option>
+          <option value="60">A cada 1 hora</option>
+          <option value="120">A cada 2 horas</option>
+        </select>
+      </label>
+      <button class="detail-action" type="submit">Salvar notificações</button>
+      <output class="detail-status" aria-live="polite"></output>
+      <p class="detail-note">Os lembretes funcionam somente enquanto esta página estiver aberta. Notificações do sistema dependem da permissão do navegador.</p>
+    </form>
+  </main>
+</body>
+</html>

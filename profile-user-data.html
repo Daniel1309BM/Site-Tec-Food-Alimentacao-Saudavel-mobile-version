@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dados do usuário - TecFood</title>
+  <link rel="stylesheet" href="profile-page.css">
+  <script src="profile-pages.js" defer></script>
+</head>
+<body>
+  <main class="detail-page" data-page="user-data">
+    <h1>Dados do usuário</h1>
+    <p class="detail-intro">Edite as informações exibidas no seu perfil. Os dados ficam salvos neste navegador.</p>
+    <form class="detail-form detail-card" id="user-data-form">
+      <label>Nome<input id="user-name" type="text" maxlength="60" required></label>
+      <label>Nome de usuário<input id="user-handle" type="text" maxlength="30" pattern="[A-Za-z0-9._\-]+" required></label>
+      <label>E-mail (opcional)<input id="user-email" type="email" maxlength="120" autocomplete="email"></label>
+      <div class="detail-inline">
+        <label>Altura (cm)<input id="user-height" type="number" min="50" max="250"></label>
+        <label>Peso (kg)<input id="user-weight" type="number" min="20" max="400" step="0.1"></label>
+      </div>
+      <button class="detail-action" type="submit">Salvar dados</button>
+      <output class="detail-status" aria-live="polite"></output>
+    </form>
+  </main>
+</body>
+</html>

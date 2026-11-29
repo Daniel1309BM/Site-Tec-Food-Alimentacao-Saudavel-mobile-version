@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#061b14">
+  <title>TecFood - Saúde Alimentar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="statusbar"><span>9:41</span><span class="status-right" aria-label="Sinal, Wi-Fi e bateria"><span class="status-signal">▂▄▆</span><span class="status-wifi">⌁</span><span class="status-battery">▰</span></span></header>
+    <main>
+      <section class="screen active" id="home-screen">
+        <div class="home-header">
+          <button class="icon-button home-notifications" type="button" data-profile-page="notifications" aria-label="Abrir notificações"><svg class="bell-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+        <h1 class="home-greeting">Olá, <span id="home-user-name">Daniel!</span></h1><p class="subtitle">Vamos cuidar da sua saúde hoje? 💪</p>
+        <article class="glass-card daily-card">
+          <div class="daily-content">
+            <div class="progress-ring" id="progress-ring"><div><span class="progress-flame" aria-hidden="true">♨</span><strong id="remaining-kcal">560</strong><small>kcal rest.</small></div></div>
+            <div class="daily-stats">
+              <div class="stat-row"><span class="stat-icon green">♨</span><div><strong><span id="consumed-kcal">1440</span> kcal</strong><small>ingeridas</small></div></div>
+              <div class="stat-row"><span class="stat-icon lime">♧</span><div><strong>30 min</strong><small>de treino</small></div></div>
+              <button class="home-goal-pill" id="home-edit-goal" type="button" aria-label="Editar meta diária"><span>◎</span> Meta: <strong><span id="home-goal-display">2000</span> kcal</strong></button>
+            </div>
+            <div class="home-chart-decoration" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </article>
+        <article class="glass-card water-card">
+          <span class="water-icon" aria-hidden="true">💧</span>
+          <div class="water-heading"><div><h2>Água hoje</h2><p id="water-total">0 ml registrados · Meta diária: 2000 ml</p></div></div>
+          <img class="water-glass-art" src="imagens/water-glass.png" alt="" aria-hidden="true">
+          <label class="water-slider-label" for="water-slider">Ajustar quantidade de água</label>
+          <input id="water-slider" class="water-slider" type="range" min="0" max="8000" step="50" value="0" aria-label="Quantidade de água consumida hoje, em mililitros">
+          <div class="water-scale"><span>0 ml</span><span>8000 ml</span></div>
+          <div class="water-actions"><button type="button" id="remove-water" aria-label="Remover 250 ml de água">− 250 ml</button><button type="button" id="save-water">Salvar</button><button type="button" id="add-water">＋ 250 ml</button></div>
+          <p class="water-note"><span aria-hidden="true">♧</span> A meta é apenas uma referência e pode ser ajustada no perfil.</p>
+        </article>
+        <div class="home-section-heading"><h2 class="section-title">Atalhos rápidos</h2></div>
+        <div class="shortcut-list">
+          <button class="shortcut shortcut-food glass-card" data-go="scan"><span class="shortcut-icon green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l1.5-2h7L17 7h3v12H4zM8 13a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span><span class="shortcut-copy"><strong>Escanear alimento</strong><small>Identifique calorias pela foto</small></span><img class="shortcut-art" src="imagens/shortcut-food.png" alt="" aria-hidden="true"><span class="chevron">›</span></button>
+          <button class="shortcut shortcut-workout glass-card" data-go="workout"><span class="shortcut-icon lime" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 9v6m4-9v12m10-12v12m4-9v6M7 12h10" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span><span class="shortcut-copy"><strong>Meus treinos</strong><small>Foco na evolução diária</small></span><img class="shortcut-art" src="imagens/shortcut-workout.png" alt="" aria-hidden="true"><span class="chevron">›</span></button>
+          <button class="shortcut shortcut-diet glass-card" data-go="diet"><span class="shortcut-icon neutral" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4h12v14H6zM9 8h6m-6 4h6m-6 4h4m4 0 1.5 1.5L21 15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="shortcut-copy"><strong>Minha dieta</strong><small>Gerencie suas refeições</small></span><img class="shortcut-art" src="imagens/shortcut-diet.png" alt="" aria-hidden="true"><span class="chevron">›</span></button>
+        </div>
+      </section>
+
+      <section class="screen" id="diet-screen">
+        <div class="screen-top"><button class="icon-button" data-go="home" aria-label="Voltar">←</button><button class="icon-button" id="date-button" aria-label="Data">▦</button></div>
+        <h1>Minha dieta</h1><p class="subtitle">Monitore seus macros diários</p>
+        <div class="segmented" role="tablist" aria-label="Seções da dieta"><button id="diet-food-tab" class="selected" data-diet-tab="food" role="tab" aria-selected="true" aria-controls="food-panel">Alimentação</button><button id="diet-hydration-tab" data-diet-tab="hydration" role="tab" aria-selected="false" aria-controls="hydration-panel">Hidratação</button></div>
+        <section class="diet-panel" id="food-panel" role="tabpanel" aria-labelledby="diet-food-tab">
+          <article class="glass-card meals-card"><div class="card-heading"><h2>Refeições</h2><span>Meta: <span id="goal-display">2000</span> kcal</span></div><div id="meal-list" class="meal-list"></div><div class="total-row"><span>Total consumido</span><strong id="meal-total">1440 kcal</strong></div></article>
+          <button class="wide-button outline-button" id="add-meal"><span>＋</span> Adicionar refeição</button>
+        </section>
+        <section class="diet-panel" id="hydration-panel" role="tabpanel" aria-labelledby="diet-hydration-tab" hidden>
+          <article class="glass-card meals-card hydration-history-card">
+            <div class="card-heading"><h2>Consumo de água</h2><span>Registros salvos</span></div>
+            <p class="hydration-intro">O volume registrado aparece aqui depois de tocar em Salvar no cartão “Água hoje”.</p>
+            <div id="hydration-list" class="hydration-list"></div>
+          </article>
+        </section>
+      </section>
+
+      <section class="screen" id="workout-screen">
+        <div class="screen-top"><button class="icon-button" data-go="home" aria-label="Voltar">←</button><button class="icon-button" id="history-button" aria-label="Histórico">⌁</button></div>
+        <h1>Treino</h1><p class="subtitle">Supere seus limites corporais</p>
+        <div class="segmented" role="tablist"><button class="selected" data-workout-tab="Treinos">Treinos</button><button data-workout-tab="Exercícios">Exercícios</button><button data-workout-tab="Histórico">Histórico</button></div>
+        <article class="glass-card workout-card"><h2 id="workout-card-title">Treino de hoje</h2><p class="muted">Treino funcional • 30 min • 250 kcal</p><div id="exercise-list"></div></article>
+        <button class="wide-button primary-button" id="start-workout">▷ &nbsp; Iniciar treino</button>
+        <button class="wide-button workout-stop-button" id="stop-workout" type="button" hidden>■ &nbsp; Parar treino</button>
+      </section>
+
+      <section class="screen" id="scan-screen">
+        <div class="screen-top"><button class="icon-button" data-go="home" aria-label="Voltar">←</button><button class="icon-button" aria-label="Dica">✧</button></div>
+        <h1>Escanear alimento</h1><p class="subtitle">Escolha uma foto do seu prato</p>
+        <label class="food-photo" for="food-upload"><img id="food-preview" src="imagens/meal-photo.png" alt="Prato com arroz, feijão, carne e salada" loading="lazy" decoding="async"><span class="scan-corners"></span><span class="photo-hint">Toque para selecionar uma foto</span></label>
+        <input id="food-upload" type="file" accept="image/*" hidden>
+        <p class="center muted">Centralize o alimento na tela</p>
+        <article class="glass-card detected-card"><div class="card-heading"><h2>Estimativa do prato</h2><span class="precision">Exemplo</span></div><p class="food-name">Refeição saudável</p><div class="calorie-number"><strong id="scan-calories">452</strong><span>kcal estimadas</span></div><button class="wide-button light-button" id="confirm-food">Confirmar e adicionar　→</button><p class="tiny-note">A estimativa é ilustrativa. A página não usa IA para reconhecer alimentos.</p></article>
+      </section>
+
+      <section class="screen" id="profile-screen">
+        <div class="screen-top profile-screen-top"><button class="icon-button" data-go="home" aria-label="Voltar">←</button><div class="profile-page-title"><h1>Perfil</h1><p>Gerencie suas informações e preferências</p></div><span class="profile-top-spacer" aria-hidden="true"></span></div>
+        <div class="profile-identity">
+          <div class="profile-avatar-wrap"><img class="profile-avatar" id="profile-avatar" alt="Foto do perfil" hidden><span class="profile-avatar-fallback" id="profile-avatar-fallback">D</span><label class="avatar-edit" for="avatar-upload" aria-label="Alterar foto do perfil">↗</label><input id="avatar-upload" type="file" accept="image/*" hidden></div>
+          <h2 id="profile-name">Daniel Bertoldin</h2><p id="profile-handle">@danielbertoldin</p>
+        </div>
+        <button class="profile-goal-card" type="button" id="edit-profile-goals">
+          <span class="profile-menu-icon">♨</span><span class="profile-goal-copy"><small>Sua meta diária</small><strong><span id="profile-goal-display">2000</span> kcal</strong></span><span class="profile-edit-goal">✎ Editar</span>
+        </button>
+        <div class="profile-menu" aria-label="Opções do perfil">
+          <label class="profile-menu-item profile-reduce-motion" for="profile-reduce-motion"><span class="profile-menu-icon">✧</span><span class="profile-menu-copy"><strong>Reduzir animações</strong><small>Desative movimentos e transições</small></span><input id="profile-reduce-motion" class="profile-motion-toggle" type="checkbox" role="switch" aria-label="Reduzir animações"></label>
+          <button class="profile-menu-item" type="button" data-profile-page="user-data"><span class="profile-menu-icon">♙</span><span class="profile-menu-copy"><strong>Dados do usuário</strong><small>Veja e edite suas informações</small></span><span class="profile-menu-chevron">›</span></button>
+          <button class="profile-menu-item" type="button" data-profile-page="language"><span class="profile-menu-icon">◎</span><span class="profile-menu-copy"><strong>Idioma</strong><small>Selecione o idioma do app</small></span><span class="profile-menu-value" id="profile-language-display">Português</span><span class="profile-menu-chevron">›</span></button>
+          <button class="profile-menu-item" type="button" data-profile-page="notifications"><span class="profile-menu-icon">♧</span><span class="profile-menu-copy"><strong>Notificações</strong><small>Gerencie seus lembretes</small></span><span class="profile-menu-chevron">›</span></button>
+          <button class="profile-menu-item" type="button" data-profile-page="privacy"><span class="profile-menu-icon">⬡</span><span class="profile-menu-copy"><strong>Privacidade</strong><small>Controle seus dados</small></span><span class="profile-menu-chevron">›</span></button>
+          <button class="profile-menu-item profile-logout" type="button" id="profile-logout"><span class="profile-menu-icon">⇥</span><span class="profile-menu-copy"><strong>Sair da conta</strong><small>Encerrar sua sessão</small></span></button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-item active" data-go="home"><span>⌂</span><small>Início</small></button>
+      <button class="nav-item" data-go="diet"><span>▢</span><small>Dieta</small></button>
+      <button class="nav-add" data-go="scan" aria-label="Adicionar alimento">＋</button>
+      <button class="nav-item" data-go="workout"><span>♧</span><small>Treino</small></button>
+      <button class="nav-item" data-go="profile"><span>♙</span><small>Perfil</small></button>
+    </nav>
+  </div>
+  <dialog id="profile-goal-dialog">
+    <form id="profile-goal-form">
+      <div class="dialog-heading"><h2>Metas diárias</h2><button class="close-dialog" type="button" data-close-dialog="profile-goal-dialog" aria-label="Fechar">×</button></div>
+      <label>Meta diária de calorias<input id="goal-input" type="number" min="500" max="6000" required></label>
+      <label>Meta diária de água (ml)<input id="water-goal-input" type="number" min="500" max="6000" step="250" required></label>
+      <button class="wide-button primary-button" type="submit">Salvar metas</button>
+    </form>
+  </dialog>
+  <dialog id="profile-page-dialog" class="profile-page-dialog">
+    <div class="profile-dialog-heading"><h2 id="profile-dialog-title">Perfil</h2><button class="close-dialog" type="button" id="close-profile-page" aria-label="Fechar">×</button></div>
+    <iframe id="profile-page-frame" title="Opções do perfil" src="about:blank"></iframe>
+  </dialog>
+  <dialog id="meal-dialog">
+    <form method="dialog" id="meal-form">
+      <div class="dialog-heading"><h2>Adicionar refeição</h2><button class="close-dialog" type="button" aria-label="Fechar">×</button></div>
+      <label>Nome da refeição<input id="meal-name" required placeholder="Ex.: Iogurte com frutas"></label>
+      <label>Calorias estimadas<input id="meal-kcal" type="number" min="1" max="5000" required placeholder="Ex.: 250"></label>
+      <button class="wide-button primary-button" id="save-meal" value="default">Adicionar</button>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
